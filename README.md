@@ -1,52 +1,181 @@
-# Sree Stunt — Stunt & Action Portfolio
+# 🎬 Sree Stunt — Official Portfolio Website
 
-Cinematic, responsive portfolio for **Sree Stunt** (Stunt Master Sree / Stunts Sree — IMDb `nm9951535`), built with Next.js App Router, React, TypeScript, and CSS Modules according to `product.md`, `requirements.md`, `design.md`, `structure.md`, `tech.md`, and `tasks.md`.
+A premium, cinematic portfolio website showcasing the career, filmography, and professional expertise of **Sree Stunt**, an Indian Stunt Director and Action Choreographer working across multiple film industries.
 
-## Routes
+![Deployment](https://img.shields.io/badge/Deployment-Live-success)
+![Vercel](https://img.shields.io/badge/Hosted%20on-Vercel-black?logo=vercel)
+![Responsive](https://img.shields.io/badge/Design-Responsive-blue)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-- `/` — Homepage (Hero, About, Selected Works, Showreel, Direct Inquiries)
-- `/projects` — Scrolling full-page movie showcase of all verified feature film credits
-- `/works/[slug]` — Individual movie detail pages (statically generated)
-- `/robots.txt` & `/sitemap.xml` — SEO discovery routes
+## 🌐 Live Website
 
-## Commands
+**[Visit Sree Stunt Portfolio](https://stuntssree.vercel.app/)**
+
+## 📖 About the Project
+
+This project is designed to establish a professional digital presence for Stunt Master Sree, highlighting his journey from stunt performer in 1995 to independent stunt director in 2016.
+
+The website combines cinematic storytelling, modern web design, and a structured filmography to showcase his contributions to Telugu, Tamil, Hindi, Gujarati, and Punjabi cinema.
+
+The primary objective is to connect film producers, directors, production houses, and industry professionals with his work and expertise.
+
+## ✨ Features
+
+- **Cinematic User Interface** — Film-inspired visual identity and professional portfolio layouts.
+- **Professional Biography** — Career journey, experience, achievements, and core specialties.
+- **Filmography Showcase** — Dedicated catalogue featuring 22 film projects.
+- **Selected Works** — Highlighted productions with film details and stunt direction credits.
+- **Action Showreel Section** — Dedicated space for authorized stunt and action footage.
+- **Responsive Navigation** — Accessible navigation across desktop, tablet, and mobile devices.
+- **Production Inquiries** — Dedicated section for professional collaborations and bookings.
+- **Social Integration** — Links to IMDb, Instagram, and Vimeo.
+- **Modern Architecture** — Designed for maintainability, scalability, and future enhancements.
+
+## 🎥 Featured Filmography
+
+| Film | Year |
+| --- | --- |
+| Kuberaa | 2025 |
+| Karthikeya 2 | 2022 |
+| Love Story | 2021 |
+| Disco Raja | 2020 |
+| Naa Peru Surya, Naa Illu India | 2018 |
+| Dhruva | 2016 |
+
+Explore the complete filmography on the live website.
+
+## 🥋 Professional Expertise
+
+- Action and fight direction
+- Close-quarters combat choreography
+- Wire rigging and aerial stunts
+- Vehicle stunts and chase sequences
+- Period and historical action staging
+- Second-unit action supervision
+
+## 🛠️ Technology & Deployment
+
+The project follows a modern, component-based web development approach.
+
+| Area | Details |
+| --- | --- |
+| Architecture | Component-based frontend |
+| Design | Cinematic portfolio UI |
+| Hosting | Vercel |
+| Version Control | Git and GitHub |
+| Media | Film posters, photography, and action footage |
+| Development Focus | Performance, responsiveness, and maintainability |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone <your-repository-url>
+```
+
+Navigate to the project directory:
+
+```bash
+cd <repository-name>
+```
+
+Install dependencies:
 
 ```bash
 npm install
-npm run dev        # Start local development server
-npm run lint       # Run ESLint
-npm run typecheck  # Run TypeScript compiler checks
-npm run test       # Run Vitest unit tests
-npm run build      # Run production build
-npm run start      # Serve production build
 ```
 
-## Editing Owner Content
+Start the development server:
 
-All owner-editable copy, credits, media paths, and contact details live in typed content modules:
+```bash
+npm run dev
+```
 
-- **Profile, bio, specialties, email, socials, showreel**: `src/content/profile.ts`
-- **Portfolio works and verified credits**: `src/content/works.ts`
-- **Visual assets**:
-  - Hero poster & portrait: `public/images/profile/`
-  - Work stills (16:9): `public/images/works/`
-  - Brand mark / icon: `public/images/brand/`
-  - Optional authorized showreel video & `.vtt` captions: `public/media/`
+Open the local development URL displayed in your terminal.
 
-Before publishing to production, replace the draft sample text, `booking@example.com`, placeholder social URLs, and SVG slot files (`portrait-slot.svg`, `rooftop-rigging.svg`) with owner-approved assets and verified production credits.
+### Production Build
 
-## Environment Variables
+```bash
+npm run build
+```
 
-Copy `.env.example` to `.env.local` and configure:
+## 🎨 Design Philosophy
 
-- `NEXT_PUBLIC_SITE_URL`: Production canonical URL (used for Open Graph metadata, `sitemap.xml`, and `robots.txt`).
-- `NEXT_PUBLIC_CONTACT_EMAIL`: Optional override for the direct booking email address.
+The website is built around a cinematic visual experience that reflects the intensity, precision, and creativity of professional action filmmaking.
 
-Never place secrets in `NEXT_PUBLIC_*` variables or inside `public/` or `src/content/`.
+Its design emphasizes:
 
-## Deployment & Rollback
+- Bold editorial typography
+- Cinematic imagery
+- Strong visual hierarchy
+- Minimal and purposeful navigation
+- Professional presentation
+- Content-focused storytelling
+- Responsive layouts
 
-1. Run `npm run lint`, `npm run typecheck`, `npm run test`, and `npm run build` before deploying.
-2. Deploy to a Next.js-compatible host (such as Vercel) as a preview first, and review desktop and mobile breakpoints (`320px`, `390px`, `768px`, `1024px`, `1440px`) plus keyboard navigation.
-3. Configure custom domain and HTTPS once approved.
-4. To roll back a release, promote the previous verified deployment in the hosting provider dashboard or revert the commit in Git and redeploy.
+## 📚 Project Documentation
+
+The development process is organized around six specification documents.
+
+| Document | Description |
+| --- | --- |
+| `requirements.md` | Functional and non-functional requirements |
+| `design.md` | UI/UX guidelines and visual design system |
+| `tasks.md` | Development roadmap and implementation tasks |
+| `product.md` | Product vision and feature specifications |
+| `tech.md` | Technical architecture and development standards |
+| `structure.md` | Project organization and component structure |
+
+## 🚧 Future Enhancements
+
+- [ ] Authorized cinematic action showreel
+- [ ] Dedicated project detail pages
+- [ ] Behind-the-scenes gallery
+- [ ] Functional production inquiry form
+- [ ] Verified professional contact information
+- [ ] Advanced cinematic transitions
+- [ ] Content management system
+- [ ] Analytics integration
+- [ ] Further SEO and performance optimization
+
+## ☁️ Deployment
+
+The website is deployed on Vercel, providing a modern hosting environment for frontend applications.
+
+**Production URL:** https://stuntssree.vercel.app/
+
+## 🤝 Contributing
+
+Suggestions and improvements related to performance, accessibility, design, and functionality are welcome.
+
+For significant changes, please open an issue before submitting a pull request.
+
+## 🔗 Professional Links
+
+- [Official Portfolio](https://stuntssree.vercel.app/)
+- [IMDb Profile](https://www.imdb.com/name/nm9951535/)
+
+## ⚖️ Copyright & Usage
+
+All film posters, photographs, video footage, trademarks, and associated media belong to their respective copyright owners.
+
+Media assets must be used with appropriate authorization. No ownership of third-party film assets is claimed by this project.
+
+## 👨‍💻 Developer
+
+Designed and developed to establish a professional digital identity for Sree Stunt and showcase his contributions to Indian action cinema.
+
+---
+
+**Where Action Meets Art.**
+
+*Built with passion for cinema, creativity, and technology.*
