@@ -3,9 +3,8 @@
   top: 0;
   z-index: 100;
   height: var(--header-height);
-  background-color: var(--color-backdrop);
+  background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
-  backdrop-filter: blur(10px);
 }
 
 .inner {
@@ -26,6 +25,7 @@
   letter-spacing: 0.02em;
   color: var(--color-text);
   min-height: 44px;
+  touch-action: manipulation;
 }
 
 .wordmarkAccent {
@@ -68,6 +68,8 @@
   border-radius: var(--radius-sm);
   color: var(--color-text);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
     border-color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out);
@@ -78,13 +80,43 @@
   background-color: var(--color-surface-hover);
 }
 
+.menuButton:active {
+  transform: scale(0.96);
+}
+
 .mobileMenu {
   position: fixed;
-  inset: var(--header-height) 0 0 0;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 99;
   background-color: var(--color-bg);
   border-top: 1px solid var(--color-border);
   padding: var(--space-5) var(--gutter);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -10px, 0);
+  will-change: transform, opacity;
+  contain: layout style paint;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out),
+    visibility 0s linear 160ms;
+}
+
+.mobileMenuOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out),
+    visibility 0s linear 0s;
 }
 
 .mobileNavList {
@@ -103,6 +135,8 @@
   font-weight: 700;
   color: var(--color-text);
   border-bottom: 1px solid var(--color-border);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
@@ -111,6 +145,11 @@
 }
 
 @media (min-width: 768px) {
+  .header {
+    background-color: var(--color-backdrop);
+    backdrop-filter: blur(10px);
+  }
+
   .desktopNav {
     display: block;
   }
