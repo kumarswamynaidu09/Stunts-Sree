@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Twilight Rooftop Descent — 16:9 work poster slot">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181B" />
+      <stop offset="65%" stop-color="#111114" />
+      <stop offset="100%" stop-color="#0B0B0C" />
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#F5B942" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#F5B942" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)" />
+  <rect width="1600" height="900" fill="url(#glow)" />
+  <path d="M0 640 L420 640 L420 520 L680 520 L680 610 L1080 610 L1080 480 L1320 480 L1320 640 L1600 640 L1600 900 L0 900 Z" fill="#0B0B0C" fill-opacity="0.88" />
+  <line x1="120" y1="140" x2="1480" y2="140" stroke="#F5F5F5" stroke-opacity="0.1" stroke-width="2" />
+  <line x1="120" y1="760" x2="1480" y2="760" stroke="#F5F5F5" stroke-opacity="0.1" stroke-width="2" />
+  <line x1="1180" y1="140" x2="1180" y2="540" stroke="#F5B942" stroke-opacity="0.65" stroke-width="3" stroke-dasharray="10 10" />
+  <circle cx="1180" cy="540" r="14" fill="#F5B942" />
+  <text x="120" y="340" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="44" font-weight="700">Twilight Rooftop Descent</text>
+  <text x="120" y="394" fill="#B4B4B8" font-family="system-ui, sans-serif" font-size="24">16:9 Production Still Slot — replace in public/images/works/</text>
+</svg>

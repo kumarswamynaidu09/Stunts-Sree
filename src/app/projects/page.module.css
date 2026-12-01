@@ -1,0 +1,233 @@
+.intro {
+  padding-block: var(--space-7) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.introTop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.introCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 66ch;
+}
+
+.pageTitle {
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+}
+
+.lead {
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.jumpNav {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.jumpLabel {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.jumpList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.jumpLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 6px 12px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  color: var(--color-text);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.jumpLink:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background-color: var(--color-surface-hover);
+}
+
+.jumpYear {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.movieSection {
+  min-height: clamp(540px, 82vh, 780px);
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-7);
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: var(--header-height);
+}
+
+.movieSectionAlt {
+  background-color: var(--color-surface);
+}
+
+.movieGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.posterColumn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.posterFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.posterFramePortrait {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+}
+
+.posterFrameSquare {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.movieBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.counterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.9375rem;
+}
+
+.counter {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.metaTag {
+  color: var(--color-text-muted);
+}
+
+.movieTitle {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.movieSummary {
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  max-width: 58ch;
+}
+
+.creditsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+
+.creditItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.creditLabel {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.creditValue {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.movieActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (min-width: 1024px) {
+  .introTop {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .movieGrid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: var(--space-7);
+  }
+
+  .movieGridPortrait {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-7);
+  }
+}

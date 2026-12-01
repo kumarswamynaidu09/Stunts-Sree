@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" width="960" height="1200" role="img" aria-label="Owner portrait slot — 4:5 editorial frame">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181B" />
+      <stop offset="100%" stop-color="#0B0B0C" />
+    </linearGradient>
+    <radialGradient id="amber" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#F5B942" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#F5B942" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="960" height="1200" fill="url(#bg)" />
+  <rect width="960" height="1200" fill="url(#amber)" />
+  <rect x="40" y="40" width="880" height="1120" fill="none" stroke="#F5F5F5" stroke-opacity="0.14" stroke-width="2" />
+  <line x1="40" y1="200" x2="120" y2="200" stroke="#F5B942" stroke-width="3" />
+  <line x1="840" y1="1000" x2="920" y2="1000" stroke="#F5B942" stroke-width="3" />
+  <circle cx="480" cy="450" r="118" fill="none" stroke="#F5F5F5" stroke-opacity="0.24" stroke-width="2" />
+  <path d="M270 860c28-140 112-210 210-210s182 70 210 210" fill="none" stroke="#F5F5F5" stroke-opacity="0.24" stroke-width="2" />
+  <text x="480" y="960" text-anchor="middle" fill="#F5F5F5" font-family="system-ui, sans-serif" font-size="28" font-weight="600">Owner Portrait Slot</text>
+  <text x="480" y="1004" text-anchor="middle" fill="#B4B4B8" font-family="system-ui, sans-serif" font-size="20">Replace with approved 4:5 photograph in public/images/profile/</text>
+</svg>
