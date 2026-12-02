@@ -1,0 +1,49 @@
+/* SCYTE brand credit — exact wordmark, responsive and framework-independent. */
+.credit {
+  --scyte-credit-color: #c2b897;
+  --scyte-credit-hover: #e6d5b8;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--scyte-credit-color);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.credit:hover {
+  color: var(--scyte-credit-hover);
+}
+
+.credit:focus-visible {
+  outline: 1px solid var(--scyte-credit-color);
+  outline-offset: 5px;
+}
+
+.logo {
+  display: block;
+  width: 3.8em;
+  height: auto;
+  fill: currentColor;
+  flex: 0 0 auto;
+}
+
+.row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 640px) {
+  .credit {
+    min-height: 38px;
+    font-size: 14px;
+  }
+}

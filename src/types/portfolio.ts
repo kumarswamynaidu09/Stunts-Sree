@@ -28,6 +28,7 @@ export interface Profile {
   heroTagline: string;
   heroStatement: string;
   heroVideoUrl?: string;
+  heroMobileVideoUrl?: string;
   bio: string[];
   specialties: string[];
   verifiedAchievements: string[];

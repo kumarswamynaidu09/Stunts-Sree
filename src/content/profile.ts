@@ -16,6 +16,7 @@ export const profile: Profile = {
   heroStatement:
     "Indian stunt director crafting high-impact practical action, fight choreography, and rigging across Telugu, Tamil, Hindi, Gujarati, and Punjabi cinema.",
   heroVideoUrl: "/media/hero-sequence.mp4",
+  heroMobileVideoUrl: "/media/hero-mobile.mp4",
   bio: [
     "Sree Stunt — widely credited as Stunt Master Sree, Stunts Sree, and Sridhar — is an Indian stunt and fight director working predominantly in Telugu cinema alongside Tamil, Hindi, Gujarati, and Punjabi feature films.",
     "Beginning his career as a stunt performer in 1995, he spent over two decades mastering on-set action mechanics before stepping up as an independent stunt and action director in 2016.",

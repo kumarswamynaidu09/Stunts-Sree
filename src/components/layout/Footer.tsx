@@ -1,3 +1,4 @@
+import { ScyteProductCredit } from "@/components/layout/ScyteProductCredit";
 import { Container } from "@/components/ui/Container";
 import type { Profile } from "@/types/portfolio";
 import styles from "./Footer.module.css";
@@ -45,6 +46,8 @@ export function Footer({ profile }: FooterProps) {
           </p>
           <p>{profile.location}</p>
         </div>
+
+        <ScyteProductCredit />
       </Container>
     </footer>
   );

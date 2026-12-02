@@ -24,15 +24,15 @@ export function Hero({ profile }: HeroProps) {
   const scrollCueRef = useRef<HTMLDivElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
 
-  const [videoSrc, setVideoSrc] = useState<string | undefined>(
-    profile.heroVideoUrl,
-  );
+  const [videoSrc, setVideoSrc] = useState<string | undefined>(undefined);
   const [videoReady, setVideoReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
+  const [modeResolved, setModeResolved] = useState(false);
   const [isMobileFallback, setIsMobileFallback] = useState(false);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
 
   const heroVideoUrl = profile.heroVideoUrl;
+  const heroMobileVideoUrl = profile.heroMobileVideoUrl ?? profile.heroVideoUrl;
 
   useEffect(() => {
     const reducedMotionQuery = window.matchMedia(
@@ -43,6 +43,7 @@ export function Hero({ profile }: HeroProps) {
     const syncMode = () => {
       setIsReducedMotion(reducedMotionQuery.matches);
       setIsMobileFallback(!reducedMotionQuery.matches && !desktopQuery.matches);
+      setModeResolved(true);
     };
 
     syncMode();
@@ -55,16 +56,28 @@ export function Hero({ profile }: HeroProps) {
     };
   }, []);
 
-  // Preload the scrub-optimized video into an in-memory Blob URL on desktop
-  // so every seek reads directly from RAM with zero network/range-request latency.
+  // Use the dedicated 9:16 vertical video on mobile; on desktop, preload the
+  // all-intra scrub video into an in-memory Blob URL for zero-latency seeking.
   useEffect(() => {
-    if (!heroVideoUrl || isReducedMotion || isMobileFallback) {
-      setVideoSrc(heroVideoUrl);
+    if (!modeResolved || isReducedMotion) {
+      setVideoSrc(undefined);
+      return;
+    }
+
+    if (isMobileFallback) {
+      setVideoReady(false);
+      setVideoSrc(heroMobileVideoUrl);
+      return;
+    }
+
+    if (!heroVideoUrl) {
+      setVideoSrc(undefined);
       return;
     }
 
     let cancelled = false;
     let objectUrl: string | null = null;
+    setVideoSrc(heroVideoUrl);
 
     fetch(heroVideoUrl)
       .then((res) => (res.ok ? res.blob() : null))
@@ -85,7 +98,7 @@ export function Hero({ profile }: HeroProps) {
         URL.revokeObjectURL(objectUrl);
       }
     };
-  }, [heroVideoUrl, isMobileFallback, isReducedMotion]);
+  }, [heroMobileVideoUrl, heroVideoUrl, isMobileFallback, isReducedMotion, modeResolved]);
 
   useEffect(() => {
     if (!videoSrc || videoError || isReducedMotion) {

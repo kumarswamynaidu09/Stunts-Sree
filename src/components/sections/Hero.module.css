@@ -1,35 +1,20 @@
 .hero {
   position: relative;
   width: 100%;
+  min-height: calc(100svh - var(--header-height));
   display: flex;
-  flex-direction: column;
+  align-items: flex-end;
   background-color: var(--color-bg);
   overflow: hidden;
   border-bottom: 1px solid var(--color-border);
 }
 
 .mediaLayer {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  flex-shrink: 0;
+  position: absolute;
+  inset: 0;
   z-index: 0;
   background-color: var(--color-bg);
   overflow: hidden;
-}
-
-.mediaLayer::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 44%;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    var(--color-bg) 0%,
-    transparent 100%
-  );
 }
 
 .posterFallback {
@@ -57,18 +42,39 @@
   opacity: 1;
 }
 
-.scrim,
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--color-overlay-strong) 0%,
+    var(--color-overlay-mid) 52%,
+    transparent 100%
+  );
+  will-change: opacity;
+}
+
 .bottomFade {
-  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--color-bg) 0%,
+    transparent 28%
+  );
 }
 
 .stage {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding-block: var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  padding-block: var(--space-7) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
   display: flex;
-  align-items: center;
+  align-items: flex-end;
 }
 
 .openingBeat {
@@ -233,48 +239,18 @@
 
 @media (min-width: 768px) {
   .hero {
-    flex-direction: row;
     height: calc(100svh - var(--header-height));
     min-height: 560px;
     max-height: 980px;
     align-items: center;
   }
 
-  .mediaLayer {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
-  }
-
-  .mediaLayer::after {
-    display: none;
-  }
-
   .scrim {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
     background: linear-gradient(
       90deg,
       var(--color-overlay-strong) 0%,
       var(--color-overlay-mid) 44%,
       var(--color-overlay-soft) 100%
-    );
-    will-change: opacity;
-  }
-
-  .bottomFade {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(
-      to top,
-      var(--color-bg) 0%,
-      transparent 30%
     );
   }
 
