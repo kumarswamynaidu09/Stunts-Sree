@@ -31,7 +31,6 @@ export function Hero({ profile }: HeroProps) {
   const [videoError, setVideoError] = useState(false);
   const [isMobileFallback, setIsMobileFallback] = useState(false);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
-  const [mobilePaused, setMobilePaused] = useState(false);
 
   const heroVideoUrl = profile.heroVideoUrl;
 
@@ -107,9 +106,10 @@ export function Hero({ profile }: HeroProps) {
         playPromise
           .then(() => {
             setVideoReady(true);
-            setMobilePaused(false);
           })
-          .catch(() => setMobilePaused(true));
+          .catch(() => {
+            // Keep poster visible if mobile browser blocks autoplay
+          });
       }
       return;
     }
@@ -285,20 +285,6 @@ export function Hero({ profile }: HeroProps) {
     };
   }, [videoSrc, isMobileFallback, isReducedMotion, videoError]);
 
-  const handleToggleMobilePlayback = () => {
-    const video = videoRef.current;
-    if (!video) {
-      return;
-    }
-    if (video.paused) {
-      void video.play();
-      setMobilePaused(false);
-    } else {
-      video.pause();
-      setMobilePaused(true);
-    }
-  };
-
   return (
     <section
       id="top"
@@ -383,19 +369,6 @@ export function Hero({ profile }: HeroProps) {
         </span>
         <span>Scroll</span>
       </div>
-
-      {isMobileFallback && videoSrc && !videoError && (
-        <button
-          type="button"
-          className={styles.mobileControl}
-          onClick={handleToggleMobilePlayback}
-          aria-label={
-            mobilePaused ? "Play background video" : "Pause background video"
-          }
-        >
-          {mobilePaused ? "Play" : "Pause"}
-        </button>
-      )}
 
       <div className={styles.progressTrack} aria-hidden="true">
         <div ref={progressFillRef} className={styles.progressFill} />
