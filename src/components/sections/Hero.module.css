@@ -1,11 +1,9 @@
 .hero {
   position: relative;
   width: 100%;
-  height: calc(100svh - var(--header-height));
-  min-height: 560px;
-  max-height: 980px;
+  min-height: calc(100svh - var(--header-height));
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   background-color: var(--color-bg);
   overflow: hidden;
   border-bottom: 1px solid var(--color-border);
@@ -49,9 +47,9 @@
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(
-    90deg,
+    to top,
     var(--color-overlay-strong) 0%,
-    var(--color-overlay-mid) 44%,
+    var(--color-overlay-mid) 58%,
     var(--color-overlay-soft) 100%
   );
   will-change: opacity;
@@ -73,12 +71,13 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  height: 100%;
+  padding-block: var(--space-7) var(--space-6);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
 }
 
 .openingBeat {
+  width: 100%;
   max-width: 680px;
   display: flex;
   flex-direction: column;
@@ -95,7 +94,7 @@
 
 .headline {
   font-family: var(--font-display);
-  font-size: clamp(3.75rem, 9.5vw, 8rem);
+  font-size: clamp(3rem, 12vw, 8rem);
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: 0.01em;
@@ -112,19 +111,17 @@
 
 .tagline {
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 2.5vw, 2rem);
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
   font-weight: 600;
   line-height: 1.15;
   color: var(--color-text);
-  will-change: transform, opacity;
 }
 
 .statement {
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
   line-height: 1.55;
   color: var(--color-text-muted);
   max-width: 50ch;
-  will-change: transform, opacity;
 }
 
 .actions {
@@ -132,7 +129,6 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-2);
-  will-change: transform, opacity;
 }
 
 .closingBeat {
@@ -205,19 +201,19 @@
 
 .mobileControl {
   position: absolute;
+  top: var(--space-3);
   right: var(--gutter);
-  bottom: var(--space-5);
   z-index: 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 var(--space-3);
   background-color: var(--color-backdrop);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   color: var(--color-text);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
   touch-action: manipulation;
@@ -254,9 +250,39 @@
   .progressTrack {
     display: none;
   }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1 1 140px;
+  }
 }
 
 @media (min-width: 768px) {
+  .hero {
+    height: calc(100svh - var(--header-height));
+    min-height: 560px;
+    max-height: 980px;
+    align-items: center;
+  }
+
+  .scrim {
+    background: linear-gradient(
+      90deg,
+      var(--color-overlay-strong) 0%,
+      var(--color-overlay-mid) 44%,
+      var(--color-overlay-soft) 100%
+    );
+  }
+
+  .stage {
+    height: 100%;
+    padding-block: 0;
+    align-items: center;
+  }
+
   .mobileControl {
     display: none;
   }

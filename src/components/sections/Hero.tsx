@@ -24,6 +24,9 @@ export function Hero({ profile }: HeroProps) {
   const scrollCueRef = useRef<HTMLDivElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
 
+  const [videoSrc, setVideoSrc] = useState<string | undefined>(
+    profile.heroVideoUrl,
+  );
   const [videoReady, setVideoReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const [isMobileFallback, setIsMobileFallback] = useState(false);
@@ -53,8 +56,40 @@ export function Hero({ profile }: HeroProps) {
     };
   }, []);
 
+  // Preload the scrub-optimized video into an in-memory Blob URL on desktop
+  // so every seek reads directly from RAM with zero network/range-request latency.
   useEffect(() => {
-    if (!heroVideoUrl || videoError || isReducedMotion) {
+    if (!heroVideoUrl || isReducedMotion || isMobileFallback) {
+      setVideoSrc(heroVideoUrl);
+      return;
+    }
+
+    let cancelled = false;
+    let objectUrl: string | null = null;
+
+    fetch(heroVideoUrl)
+      .then((res) => (res.ok ? res.blob() : null))
+      .then((blob) => {
+        if (!blob || cancelled) {
+          return;
+        }
+        objectUrl = URL.createObjectURL(blob);
+        setVideoSrc(objectUrl);
+      })
+      .catch(() => {
+        // Fall back to direct URL if fetch fails
+      });
+
+    return () => {
+      cancelled = true;
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+      }
+    };
+  }, [heroVideoUrl, isMobileFallback, isReducedMotion]);
+
+  useEffect(() => {
+    if (!videoSrc || videoError || isReducedMotion) {
       return;
     }
 
@@ -82,33 +117,37 @@ export function Hero({ profile }: HeroProps) {
     gsap.registerPlugin(ScrollTrigger);
 
     let rafId = 0;
+    let rafRunning = false;
     let targetTime = 0.001;
     let currentSmoothTime = 0.001;
-    let isScrubActive = false;
     let initialized = false;
     let ctx: gsap.Context | null = null;
 
     const tickVideoFrame = () => {
-      if (!isScrubActive || !video) {
+      const diff = targetTime - currentSmoothTime;
+
+      if (Math.abs(diff) <= 0.003) {
+        currentSmoothTime = targetTime;
+        if (!video.seeking && Math.abs(video.currentTime - targetTime) > 0.005) {
+          video.currentTime = targetTime;
+        }
+        rafRunning = false;
         return;
       }
 
-      const diff = targetTime - currentSmoothTime;
-      if (Math.abs(diff) > 0.004) {
-        currentSmoothTime += diff * 0.24;
-      } else {
-        currentSmoothTime = targetTime;
-      }
-
-      if (
-        !video.seeking &&
-        Number.isFinite(currentSmoothTime) &&
-        Math.abs(video.currentTime - currentSmoothTime) > 0.01
-      ) {
+      currentSmoothTime += diff * 0.28;
+      if (!video.seeking && Math.abs(video.currentTime - currentSmoothTime) > 0.008) {
         video.currentTime = currentSmoothTime;
       }
 
       rafId = requestAnimationFrame(tickVideoFrame);
+    };
+
+    const scheduleSeek = () => {
+      if (!rafRunning) {
+        rafRunning = true;
+        rafId = requestAnimationFrame(tickVideoFrame);
+      }
     };
 
     const initScrollSequence = () => {
@@ -154,7 +193,7 @@ export function Hero({ profile }: HeroProps) {
             },
             end: "+=300%",
             pin: true,
-            scrub: 0.3,
+            scrub: 0.25,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
@@ -165,6 +204,7 @@ export function Hero({ profile }: HeroProps) {
               if (progressFillRef.current) {
                 progressFillRef.current.style.transform = `scaleX(${self.progress})`;
               }
+              scheduleSeek();
             },
           },
         });
@@ -222,9 +262,6 @@ export function Hero({ profile }: HeroProps) {
       }, section);
 
       ScrollTrigger.refresh();
-      isScrubActive = true;
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(tickVideoFrame);
     };
 
     const handleReady = () => {
@@ -240,13 +277,13 @@ export function Hero({ profile }: HeroProps) {
     }
 
     return () => {
-      isScrubActive = false;
+      rafRunning = false;
       cancelAnimationFrame(rafId);
       video.removeEventListener("loadedmetadata", handleReady);
       video.removeEventListener("loadeddata", handleReady);
       ctx?.revert();
     };
-  }, [heroVideoUrl, isMobileFallback, isReducedMotion, videoError]);
+  }, [videoSrc, isMobileFallback, isReducedMotion, videoError]);
 
   const handleToggleMobilePlayback = () => {
     const video = videoRef.current;
@@ -279,7 +316,7 @@ export function Hero({ profile }: HeroProps) {
           className={styles.posterFallback}
         />
 
-        {heroVideoUrl && !videoError && !isReducedMotion && (
+        {videoSrc && !videoError && !isReducedMotion && (
           <video
             ref={videoRef}
             className={
@@ -287,7 +324,7 @@ export function Hero({ profile }: HeroProps) {
                 ? `${styles.video} ${styles.videoReady}`
                 : styles.video
             }
-            src={heroVideoUrl}
+            src={videoSrc}
             muted
             playsInline
             preload="auto"
@@ -347,7 +384,7 @@ export function Hero({ profile }: HeroProps) {
         <span>Scroll</span>
       </div>
 
-      {isMobileFallback && heroVideoUrl && !videoError && (
+      {isMobileFallback && videoSrc && !videoError && (
         <button
           type="button"
           className={styles.mobileControl}

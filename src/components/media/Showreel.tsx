@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { ImageAsset } from "@/types/portfolio";
 import styles from "./Showreel.module.css";
@@ -15,6 +15,8 @@ interface ShowreelProps {
   description?: string;
   autoPlaySequence?: boolean;
 }
+
+const CROSSFADE_LEAD_SECONDS = 0.65;
 
 export function Showreel({
   title,
@@ -32,59 +34,137 @@ export function Showreel({
     return videoUrl ? [videoUrl] : [];
   }, [videoUrl, videoUrls]);
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(
     autoPlaySequence && playlist.length > 0,
   );
   const [videoError, setVideoError] = useState(false);
   const [posterError, setPosterError] = useState(false);
 
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
+  const transitionLockRef = useRef(false);
   const playButtonRef = useRef<HTMLButtonElement>(null);
 
-  const activeSrc = playlist[currentIndex];
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!isPlaying || !video || !activeSrc || videoError) {
+  const startClipAt = useCallback((index: number) => {
+    const video = videoRefs.current[index];
+    if (!video) {
       return;
     }
-
     video.muted = true;
-    video.load();
+    video.currentTime = 0;
     const playPromise = video.play();
     if (playPromise !== undefined) {
       playPromise.catch(() => {
-        // Ignore browser autoplay rejection; poster remains visible underneath
+        // Ignore browser autoplay rejection
       });
     }
-  }, [activeSrc, isPlaying, videoError]);
+  }, []);
 
-  const handleEnded = () => {
-    if (playlist.length > 1) {
-      setCurrentIndex((prev) => (prev + 1) % playlist.length);
-    } else if (videoRef.current) {
-      videoRef.current.currentTime = 0;
-      void videoRef.current.play();
+  useEffect(() => {
+    if (!isPlaying || playlist.length === 0 || videoError) {
+      return;
+    }
+
+    if (autoPlaySequence && playlist.length > 1) {
+      transitionLockRef.current = false;
+      startClipAt(activeIndex);
+      return;
+    }
+
+    const singleVideo = videoRefs.current[0];
+    if (singleVideo) {
+      singleVideo.muted = true;
+      void singleVideo.play().catch(() => {});
+    }
+  }, [activeIndex, autoPlaySequence, isPlaying, playlist.length, startClipAt, videoError]);
+
+  const advanceToNext = useCallback(() => {
+    if (playlist.length <= 1 || transitionLockRef.current) {
+      return;
+    }
+    transitionLockRef.current = true;
+    const nextIndex = (activeIndex + 1) % playlist.length;
+    startClipAt(nextIndex);
+    setActiveIndex(nextIndex);
+  }, [activeIndex, playlist.length, startClipAt]);
+
+  const handleTimeUpdate = (index: number) => {
+    if (!autoPlaySequence || playlist.length <= 1 || index !== activeIndex) {
+      return;
+    }
+    const video = videoRefs.current[index];
+    if (!video || !Number.isFinite(video.duration) || video.duration <= 0) {
+      return;
+    }
+    if (video.duration - video.currentTime <= CROSSFADE_LEAD_SECONDS) {
+      advanceToNext();
     }
   };
 
-  if (isPlaying && activeSrc && !videoError) {
+  const handleEnded = (index: number) => {
+    if (playlist.length <= 1) {
+      const video = videoRefs.current[index];
+      if (video) {
+        video.currentTime = 0;
+        void video.play().catch(() => {});
+      }
+      return;
+    }
+
+    if (index === activeIndex) {
+      advanceToNext();
+    }
+  };
+
+  if (isPlaying && playlist.length > 0 && !videoError) {
+    if (autoPlaySequence && playlist.length > 1) {
+      return (
+        <div className={styles.container}>
+          <div className={styles.wrapper}>
+            {playlist.map((src, index) => (
+              <video
+                key={src}
+                ref={(el) => {
+                  videoRefs.current[index] = el;
+                }}
+                className={
+                  index === activeIndex
+                    ? `${styles.videoLayer} ${styles.videoLayerActive}`
+                    : styles.videoLayer
+                }
+                src={src}
+                muted
+                playsInline
+                disablePictureInPicture
+                preload="auto"
+                poster={index === 0 && !posterError ? poster.src : undefined}
+                onTimeUpdate={() => handleTimeUpdate(index)}
+                onEnded={() => handleEnded(index)}
+                onError={() => setVideoError(true)}
+              />
+            ))}
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className={styles.container}>
         <div className={styles.wrapper}>
           <video
-            ref={videoRef}
+            ref={(el) => {
+              videoRefs.current[0] = el;
+            }}
             className={styles.video}
-            src={activeSrc}
+            src={playlist[0]}
             controls={!autoPlaySequence}
             autoPlay
             muted
+            loop={autoPlaySequence}
             playsInline
             disablePictureInPicture={autoPlaySequence}
             preload="auto"
             poster={posterError ? undefined : poster.src}
-            onEnded={handleEnded}
             onError={() => setVideoError(true)}
           >
             {captionsUrl && (
