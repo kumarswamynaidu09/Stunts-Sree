@@ -67,8 +67,10 @@ export function Works({ works, totalCount, imdbUrl, showreel }: WorksProps) {
               title={showreel.title}
               poster={showreel.poster}
               videoUrl={showreel.videoUrl}
+              videoUrls={showreel.videoUrls}
               captionsUrl={showreel.captionsUrl}
               description={showreel.description}
+              autoPlaySequence
             />
           </div>
         )}

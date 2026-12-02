@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { ImageAsset } from "@/types/portfolio";
 import styles from "./Showreel.module.css";
@@ -10,42 +10,83 @@ interface ShowreelProps {
   title: string;
   poster: ImageAsset;
   videoUrl?: string;
+  videoUrls?: string[];
   captionsUrl?: string;
   description?: string;
+  autoPlaySequence?: boolean;
 }
 
 export function Showreel({
   title,
   poster,
   videoUrl,
+  videoUrls,
   captionsUrl,
   description,
+  autoPlaySequence = false,
 }: ShowreelProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const playlist = useMemo(() => {
+    if (videoUrls && videoUrls.length > 0) {
+      return videoUrls;
+    }
+    return videoUrl ? [videoUrl] : [];
+  }, [videoUrl, videoUrls]);
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(
+    autoPlaySequence && playlist.length > 0,
+  );
   const [videoError, setVideoError] = useState(false);
   const [posterError, setPosterError] = useState(false);
+
+  const videoRef = useRef<HTMLVideoElement>(null);
   const playButtonRef = useRef<HTMLButtonElement>(null);
 
-  const handleStop = () => {
-    setIsPlaying(false);
-    requestAnimationFrame(() => {
-      playButtonRef.current?.focus();
-    });
+  const activeSrc = playlist[currentIndex];
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!isPlaying || !video || !activeSrc || videoError) {
+      return;
+    }
+
+    video.muted = true;
+    video.load();
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Ignore browser autoplay rejection; poster remains visible underneath
+      });
+    }
+  }, [activeSrc, isPlaying, videoError]);
+
+  const handleEnded = () => {
+    if (playlist.length > 1) {
+      setCurrentIndex((prev) => (prev + 1) % playlist.length);
+    } else if (videoRef.current) {
+      videoRef.current.currentTime = 0;
+      void videoRef.current.play();
+    }
   };
 
-  if (isPlaying && videoUrl && !videoError) {
+  if (isPlaying && activeSrc && !videoError) {
     return (
-      <div>
+      <div className={styles.container}>
         <div className={styles.wrapper}>
           <video
+            ref={videoRef}
             className={styles.video}
-            controls
+            src={activeSrc}
+            controls={!autoPlaySequence}
             autoPlay
+            muted
             playsInline
+            disablePictureInPicture={autoPlaySequence}
+            preload="auto"
             poster={posterError ? undefined : poster.src}
+            onEnded={handleEnded}
             onError={() => setVideoError(true)}
           >
-            <source src={videoUrl} />
             {captionsUrl && (
               <track
                 kind="captions"
@@ -58,18 +99,12 @@ export function Showreel({
             Your browser does not support HTML5 video playback.
           </video>
         </div>
-        <div className={styles.closeBar}>
-          <span className={styles.captionNote}>{title}</span>
-          <Button variant="ghost" onClick={handleStop}>
-            Return to poster
-          </Button>
-        </div>
       </div>
     );
   }
 
   return (
-    <div>
+    <div className={styles.container}>
       <div className={styles.wrapper}>
         {!posterError && (
           <Image
@@ -89,15 +124,18 @@ export function Showreel({
             {description && <p className={styles.description}>{description}</p>}
           </div>
 
-          {videoUrl && !videoError && (
+          {playlist.length > 0 && !videoError && (
             <div className={styles.controls}>
               <Button
                 ref={playButtonRef}
                 variant="primary"
-                onClick={() => setIsPlaying(true)}
+                onClick={() => {
+                  setVideoError(false);
+                  setIsPlaying(true);
+                }}
                 aria-label={`Play ${title}`}
               >
-                Play video
+                Play showreel
               </Button>
             </div>
           )}

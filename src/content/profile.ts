@@ -12,8 +12,10 @@ export const profile: Profile = {
   role: "Stunt Director & Action Choreographer",
   tagline:
     "Stunt Master Sree — practical action choreography and stunt direction across Indian cinema.",
+  heroTagline: "Action. Precision. Cinema.",
   heroStatement:
     "Indian stunt director crafting high-impact practical action, fight choreography, and rigging across Telugu, Tamil, Hindi, Gujarati, and Punjabi cinema.",
+  heroVideoUrl: "/media/hero-sequence.mp4",
   bio: [
     "Sree Stunt — widely credited as Stunt Master Sree, Stunts Sree, and Sridhar — is an Indian stunt and fight director working predominantly in Telugu cinema alongside Tamil, Hindi, Gujarati, and Punjabi feature films.",
     "Beginning his career as a stunt performer in 1995, he spent over two decades mastering on-set action mechanics before stepping up as an independent stunt and action director in 2016.",
@@ -33,10 +35,10 @@ export const profile: Profile = {
     "Verified IMDb filmography profile: imdb.com/name/nm9951535.",
   ],
   portrait: {
-    src: "/images/profile/portrait-slot.svg",
-    alt: "Editorial portrait slot for Sree Stunt — replace with approved photograph",
-    width: 960,
-    height: 1200,
+    src: "/images/profile/sree-portrait.jpg",
+    alt: "Stunt Master Sree speaking on stage with a microphone",
+    width: 681,
+    height: 1024,
   },
   heroPoster: {
     src: "/images/profile/hero-poster.jpg",
@@ -53,9 +55,10 @@ export const profile: Profile = {
       height: 1080,
     },
     videoUrl: undefined,
+    videoUrls: ["/media/showreel-1.mp4", "/media/showreel-2.mp4"],
     captionsUrl: undefined,
     description:
-      "Add an authorized showreel MP4 in public/media/ and link it in src/content/profile.ts for direct playback.",
+      "Practical stunt sequences and on-set action choreography by Sree Stunt.",
   },
   email: "booking@example.com",
   location: "Hyderabad, India — Available nationwide & internationally",

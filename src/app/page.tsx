@@ -1,7 +1,9 @@
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
+import { Gallery } from "@/components/sections/Gallery";
 import { Hero } from "@/components/sections/Hero";
 import { Works } from "@/components/sections/Works";
+import { galleryItems } from "@/content/gallery";
 import { getAllWorks, getFeaturedWorks, getProfile } from "@/lib/content";
 
 export default function HomePage() {
@@ -14,6 +16,7 @@ export default function HomePage() {
     <>
       <Hero profile={profile} />
       <About profile={profile} />
+      <Gallery items={galleryItems} />
       <Works
         works={displayedWorks}
         totalCount={allWorks.length}

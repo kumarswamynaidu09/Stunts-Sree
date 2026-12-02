@@ -1,11 +1,16 @@
-.wrapper {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
+.container {
   border-radius: var(--radius-md);
   overflow: hidden;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
+}
+
+.wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--color-bg);
 }
 
 .poster {
@@ -64,19 +69,77 @@
   gap: var(--space-3);
 }
 
-.closeBar {
+.controlBar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
   background-color: var(--color-surface);
   border-top: 1px solid var(--color-border);
 }
 
+.clipInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .captionNote {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.clipStatus {
   font-size: 0.875rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.barActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chipButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-bg);
   color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.chipButton:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.chipButtonActive {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+}
+
+.chipButtonActive:hover {
+  color: var(--color-accent-ink);
 }
 
 .errorBox {
@@ -85,8 +148,7 @@
   gap: var(--space-2);
   padding: var(--space-4);
   background-color: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
+  border-top: 1px solid var(--color-border);
 }
 
 .errorTitle {

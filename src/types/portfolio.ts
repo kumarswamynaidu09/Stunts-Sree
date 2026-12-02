@@ -15,6 +15,7 @@ export interface ShowreelMedia {
   title: string;
   poster: ImageAsset;
   videoUrl?: string;
+  videoUrls?: string[];
   captionsUrl?: string;
   description: string;
 }
@@ -24,7 +25,9 @@ export interface Profile {
   wordmark: string;
   role: string;
   tagline: string;
+  heroTagline: string;
   heroStatement: string;
+  heroVideoUrl?: string;
   bio: string[];
   specialties: string[];
   verifiedAchievements: string[];

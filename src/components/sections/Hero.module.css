@@ -1,82 +1,130 @@
 .hero {
   position: relative;
-  min-height: clamp(540px, 78vh, 720px);
+  width: 100%;
+  height: calc(100svh - var(--header-height));
+  min-height: 560px;
+  max-height: 980px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   background-color: var(--color-bg);
   overflow: hidden;
   border-bottom: 1px solid var(--color-border);
 }
 
-.mediaBackdrop {
+.mediaLayer {
   position: absolute;
   inset: 0;
   z-index: 0;
+  background-color: var(--color-bg);
 }
 
-.poster {
+.posterFallback {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
 }
 
+.video {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: translateZ(0);
+  transition: opacity 280ms var(--ease-out);
+}
+
+.videoReady {
+  opacity: 1;
+}
+
 .scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
   background: linear-gradient(
     90deg,
     var(--color-overlay-strong) 0%,
-    var(--color-overlay-mid) 56%,
+    var(--color-overlay-mid) 44%,
     var(--color-overlay-soft) 100%
   );
+  will-change: opacity;
 }
 
 .bottomFade {
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
   background: linear-gradient(
     to top,
     var(--color-bg) 0%,
-    transparent 38%
+    transparent 30%
   );
 }
 
-.content {
+.stage {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding-block: var(--space-7) var(--space-7);
+  height: 100%;
+  display: flex;
+  align-items: center;
 }
 
-.copy {
-  max-width: 660px;
+.openingBeat {
+  max-width: 680px;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  will-change: transform, opacity;
 }
 
-.role {
-  font-size: 1rem;
+.subtitle {
+  font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
   font-weight: 600;
   color: var(--color-accent);
+  will-change: transform, opacity;
 }
 
 .headline {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7vw, 5.75rem);
+  font-size: clamp(3.75rem, 9.5vw, 8rem);
   font-weight: 700;
-  line-height: 0.96;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
   color: var(--color-text);
+  will-change: transform, opacity;
+}
+
+.secondaryGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  will-change: transform, opacity;
+}
+
+.tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-text);
+  will-change: transform, opacity;
 }
 
 .statement {
-  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
-  line-height: 1.5;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.55;
   color: var(--color-text-muted);
-  max-width: 52ch;
+  max-width: 50ch;
+  will-change: transform, opacity;
 }
 
 .actions {
@@ -84,4 +132,144 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-2);
+  will-change: transform, opacity;
+}
+
+.closingBeat {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.closingTagline {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.5vw, 6rem);
+  font-weight: 700;
+  line-height: 0.94;
+  color: var(--color-text);
+}
+
+.closingAccent {
+  color: var(--color-accent);
+}
+
+.scrollCue {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--space-5);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.scrollTrack {
+  position: relative;
+  width: 2px;
+  height: 36px;
+  background-color: var(--color-border-strong);
+  overflow: hidden;
+}
+
+.scrollRunner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background-color: var(--color-accent);
+  animation: scrollPulse 1.8s var(--ease-out) infinite;
+}
+
+@keyframes scrollPulse {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(220%);
+  }
+}
+
+.mobileControl {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--space-5);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  background-color: var(--color-backdrop);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mobileControl:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.progressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  height: 3px;
+  background-color: var(--color-border);
+  pointer-events: none;
+}
+
+.progressFill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .closingBeat,
+  .scrollCue,
+  .progressTrack {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobileControl {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closingBeat,
+  .scrollCue,
+  .progressTrack {
+    display: none;
+  }
+
+  .scrollRunner {
+    animation: none;
+  }
 }
