@@ -35,6 +35,7 @@ export interface Profile {
   portrait: ImageAsset;
   heroPoster: ImageAsset;
   showreel?: ShowreelMedia;
+  contactName: string;
   email: string;
   location: string;
   contactStatement: string;

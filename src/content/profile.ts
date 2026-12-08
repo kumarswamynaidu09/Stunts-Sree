@@ -56,12 +56,18 @@ export const profile: Profile = {
       height: 1080,
     },
     videoUrl: undefined,
-    videoUrls: ["/media/showreel-1.mp4", "/media/showreel-2.mp4"],
+    videoUrls: [
+      "/media/showreel-1.mp4",
+      "/media/showreel-2.mp4",
+      "/media/showreel-3.mp4",
+      "/media/showreel-4.mp4",
+    ],
     captionsUrl: undefined,
     description:
       "Practical stunt sequences and on-set action choreography by Sree Stunt.",
   },
-  email: "booking@example.com",
+  contactName: "Sridhar",
+  email: "bjaisridhar@gmail.com",
   location: "Hyderabad, India — Available nationwide & internationally",
   contactStatement:
     "Direct production inquiries for stunt direction, action choreography, second unit direction, and technical rigging consultation.",
@@ -71,16 +77,6 @@ export const profile: Profile = {
       id: "imdb",
       label: "IMDb",
       href: IMDB_PROFILE_URL,
-    },
-    {
-      id: "instagram",
-      label: "Instagram",
-      href: "https://www.instagram.com/",
-    },
-    {
-      id: "vimeo",
-      label: "Vimeo",
-      href: "https://vimeo.com/",
     },
   ],
 };
