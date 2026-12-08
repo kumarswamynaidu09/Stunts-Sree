@@ -19,34 +19,26 @@ export function Contact({ profile }: ContactProps) {
             <p className={styles.statement}>{profile.contactStatement}</p>
           </div>
 
+          <dl className={styles.details}>
+            <div className={styles.detailItem}>
+              <dt className={styles.detailLabel}>Contact</dt>
+              <dd className={styles.detailValue}>{profile.contactName}</dd>
+            </div>
+            <div className={styles.detailItem}>
+              <dt className={styles.detailLabel}>Email</dt>
+              <dd className={styles.detailValue}>
+                <a href={`mailto:${profile.email}`} className={styles.emailText}>
+                  {profile.email}
+                </a>
+              </dd>
+            </div>
+          </dl>
+
           <div className={styles.actions}>
             <Button href={`mailto:${profile.email}`} variant="primary">
-              Email for bookings
+              Email {profile.contactName}
             </Button>
-            <a href={`mailto:${profile.email}`} className={styles.emailText}>
-              {profile.email}
-            </a>
           </div>
-
-          {profile.socials.length > 0 && (
-            <div className={styles.socialsRow}>
-              <span className={styles.socialLabel}>Verified profiles</span>
-              <ul className={styles.socialList}>
-                {profile.socials.map((social) => (
-                  <li key={social.id}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.socialLink}
-                    >
-                      {social.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
       </Container>
     </section>

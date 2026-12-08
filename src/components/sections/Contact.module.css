@@ -29,6 +29,43 @@
   line-height: 1.6;
 }
 
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.detailLabel {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.detailValue {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.emailText {
+  color: var(--color-accent);
+  overflow-wrap: anywhere;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.emailText:hover {
+  color: var(--color-accent-hover);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -36,50 +73,11 @@
   gap: var(--space-3);
 }
 
-.emailText {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-text);
-  overflow-wrap: anywhere;
-}
-
-.socialsRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
-}
-
-.socialLabel {
-  font-size: 0.9375rem;
-  color: var(--color-text-muted);
-}
-
-.socialList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.socialLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  font-size: 0.9375rem;
-  color: var(--color-text);
-  transition:
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.socialLink:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+@media (min-width: 640px) {
+  .details {
+    grid-template-columns: repeat(2, minmax(0, 280px));
+    gap: var(--space-6);
+  }
 }
 
 @media (min-width: 1024px) {
