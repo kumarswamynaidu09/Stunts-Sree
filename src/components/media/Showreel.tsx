@@ -17,6 +17,7 @@ interface ShowreelProps {
 }
 
 const CROSSFADE_LEAD_SECONDS = 0.65;
+const CROSSFADE_MS = 700;
 
 export function Showreel({
   title,
@@ -43,6 +44,8 @@ export function Showreel({
 
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
   const transitionLockRef = useRef(false);
+  const cleanupTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const startedInitialRef = useRef(false);
   const playButtonRef = useRef<HTMLButtonElement>(null);
 
   const startClipAt = useCallback((index: number) => {
@@ -66,8 +69,10 @@ export function Showreel({
     }
 
     if (autoPlaySequence && playlist.length > 1) {
-      transitionLockRef.current = false;
-      startClipAt(activeIndex);
+      if (!startedInitialRef.current) {
+        startedInitialRef.current = true;
+        startClipAt(0);
+      }
       return;
     }
 
@@ -76,17 +81,42 @@ export function Showreel({
       singleVideo.muted = true;
       void singleVideo.play().catch(() => {});
     }
-  }, [activeIndex, autoPlaySequence, isPlaying, playlist.length, startClipAt, videoError]);
+  }, [autoPlaySequence, isPlaying, playlist.length, startClipAt, videoError]);
 
-  const advanceToNext = useCallback(() => {
-    if (playlist.length <= 1 || transitionLockRef.current) {
-      return;
-    }
-    transitionLockRef.current = true;
-    const nextIndex = (activeIndex + 1) % playlist.length;
-    startClipAt(nextIndex);
-    setActiveIndex(nextIndex);
-  }, [activeIndex, playlist.length, startClipAt]);
+  useEffect(() => {
+    return () => {
+      if (cleanupTimerRef.current) {
+        clearTimeout(cleanupTimerRef.current);
+      }
+    };
+  }, []);
+
+  const advanceToNext = useCallback(
+    (fromIndex: number) => {
+      if (playlist.length <= 1 || transitionLockRef.current) {
+        return;
+      }
+
+      transitionLockRef.current = true;
+      const nextIndex = (fromIndex + 1) % playlist.length;
+      startClipAt(nextIndex);
+      setActiveIndex(nextIndex);
+
+      if (cleanupTimerRef.current) {
+        clearTimeout(cleanupTimerRef.current);
+      }
+
+      cleanupTimerRef.current = setTimeout(() => {
+        const outgoing = videoRefs.current[fromIndex];
+        if (outgoing) {
+          outgoing.pause();
+          outgoing.currentTime = 0;
+        }
+        transitionLockRef.current = false;
+      }, CROSSFADE_MS);
+    },
+    [playlist.length, startClipAt],
+  );
 
   const handleTimeUpdate = (index: number) => {
     if (!autoPlaySequence || playlist.length <= 1 || index !== activeIndex) {
@@ -97,7 +127,7 @@ export function Showreel({
       return;
     }
     if (video.duration - video.currentTime <= CROSSFADE_LEAD_SECONDS) {
-      advanceToNext();
+      advanceToNext(index);
     }
   };
 
@@ -112,7 +142,7 @@ export function Showreel({
     }
 
     if (index === activeIndex) {
-      advanceToNext();
+      advanceToNext(index);
     }
   };
 
