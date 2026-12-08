@@ -12,6 +12,29 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/projects",
   },
+  openGraph: {
+    type: "website",
+    url: "/projects",
+    title: "Projects — Sree Stunt",
+    description:
+      "Verified feature filmography and scrolling movie showcase for Sree Stunt (Stunt Master Sree), cross-referenced with IMDb nm9951535.",
+    images: [
+      {
+        url: "/images/brand/og-preview.jpg",
+        width: 1024,
+        height: 537,
+        type: "image/jpeg",
+        alt: "Sree Stunt — Stunt Director & Action Choreographer filmography collage",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects — Sree Stunt",
+    description:
+      "Verified feature filmography and scrolling movie showcase for Sree Stunt (Stunt Master Sree), cross-referenced with IMDb nm9951535.",
+    images: ["/images/brand/og-preview.jpg"],
+  },
 };
 
 export default function ProjectsPage() {

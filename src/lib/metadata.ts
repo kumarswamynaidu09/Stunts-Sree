@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 import { getProfile, getSiteUrl } from "@/lib/content";
 import type { Work } from "@/types/portfolio";
 
+const SOCIAL_PREVIEW_IMAGE = {
+  url: "/images/brand/og-preview.jpg",
+  width: 1024,
+  height: 537,
+  type: "image/jpeg",
+  alt: "Sree Stunt — Stunt Director & Action Choreographer filmography collage",
+};
+
 export function buildSiteMetadata(): Metadata {
   const profile = getProfile();
   const siteUrl = getSiteUrl();
@@ -24,20 +32,13 @@ export function buildSiteMetadata(): Metadata {
       title,
       description,
       siteName: profile.displayName,
-      images: [
-        {
-          url: profile.heroPoster.src,
-          width: profile.heroPoster.width,
-          height: profile.heroPoster.height,
-          alt: profile.heroPoster.alt,
-        },
-      ],
+      images: [SOCIAL_PREVIEW_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [profile.heroPoster.src],
+      images: [SOCIAL_PREVIEW_IMAGE.url],
     },
   };
 }

@@ -117,10 +117,19 @@ export function getAdjacentWorks(
 }
 
 export function getSiteUrl(): URL {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const vercelPreview = process.env.VERCEL_URL?.trim();
+
+  const raw =
+    configured ||
+    (vercelProd ? `https://${vercelProd}` : undefined) ||
+    (vercelPreview ? `https://${vercelPreview}` : undefined) ||
+    "https://stuntssree.vercel.app";
+
   try {
     return new URL(raw);
   } catch {
-    return new URL("http://localhost:3000");
+    return new URL("https://stuntssree.vercel.app");
   }
 }
